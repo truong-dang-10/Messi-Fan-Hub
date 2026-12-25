@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messi Fan Hub — Khám phá</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/kham-pha.css">
+</head>
+
+<body>
+    <div class="page-shell">
+
+        <!-- Top Navigation Shell -->
+        <header class="site-header">
+            <div class="container header-inner">
+                <a href="trang chu.html" class="brand-link">
+                    <img src="../assets/logo.png" alt="Logo Messi Fan Hub" class="brand-logo">
+                    <div class="brand-text">
+                        <span class="brand-name">Messi Fan Hub</span>
+                        <span class="brand-tagline">Cộng đồng M10</span>
+                    </div>
+                </a>
+
+                <nav aria-label="Điều hướng chính" class="nav-desktop">
+                    <a href="trang chu.html" class="nav-link">Trang chủ</a>
+                    <a href="kham pha.html" class="nav-link nav-link--active">Khám phá</a>
+                    <a href="thanh tich.html" class="nav-link">Thành tích</a>
+                    <a href="tin tuc.html" class="nav-link">Tin tức</a>
+                    <a href="hinh anh&amp;video.html" class="nav-link">Hình ảnh &amp; Video</a>
+                    <a href="tuong tac.html" class="nav-link">Tương tác</a>
+                </nav>
+
+                <div class="header-actions">
+                    <form id="global-search-form" role="search" class="search-form">
+                        <input id="search-input-01" type="search" aria-label="Tìm kiếm nội dung"
+                            placeholder="Tìm kiếm..." class="search-input">
+                        <button type="submit" aria-label="Tìm kiếm" class="search-submit">
+                            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                        </button>
+                    </form>
+
+                    <button type="button" onclick="openAuthModal('login')" class="btn btn--secondary btn--sm">
+                        <span>Đăng nhập</span>
+                    </button>
+
+                    <button type="button" onclick="openAuthModal('register')" class="btn btn--primary btn--sm">
+                        <span>Đăng kí</span>
+                    </button>
+                </div>
+            </div>
+
+            <nav aria-label="Điều hướng di động" class="nav-mobile">
+                <a href="trang chu.html" class="nav-mobile-link">Trang chủ</a>
+                <a href="kham pha.html" class="nav-mobile-link nav-mobile-link--active">Khám phá</a>
+                <a href="thanh tich.html" class="nav-mobile-link">Thành tích</a>
+                <a href="tin tuc.html" class="nav-mobile-link">Tin tức</a>
+                <a href="hinh anh&amp;video.html" class="nav-mobile-link">Hình ảnh &amp; Video</a>
+                <a href="tuong tac.html" class="nav-mobile-link">Tương tác</a>
+            </nav>
+        </header>
+
+        <div id="search-feedback" hidden class="feedback-banner">
+            <div class="container feedback-banner__inner">
+                <p id="search-feedback-text" class="feedback-banner__text"></p>
+                <button type="button" onclick="document.getElementById('search-feedback').hidden = true"
+                    class="feedback-banner__close">Đóng</button>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <!-- Page Banner -->
+            <section class="page-banner">
+                <div class="container page-banner__inner">
+                    <span class="page-banner__kicker">Câu chuyện huyền thoại · Dành cho mọi người</span>
+                    <h1 class="page-banner__title">
+                        Khám Phá Hành Trình Lionel Messi
+                    </h1>
+                    <p class="page-banner__desc">
+                        Từ cậu bé nghèo mắc bệnh thiếu hormone tăng trưởng tại Argentina đến cầu thủ bóng đá thành công
+                        nhất lịch sử nhân loại — câu chuyện về tài năng, nghị lực và tình yêu gia đình.
+                    </p>
+
+                    <div class="filter-chips" role="group" aria-label="Lọc nội dung khám phá">
+                        <button aria-pressed="true" type="button" onclick="filterEra(this, 'all')"
+                            class="era-btn era-btn--active">
+                            <span>Tất cả</span>
+                        </button>
+                        <button aria-pressed="false" type="button" onclick="filterEra(this, 'xuat-phat')"
+                            class="era-btn">
+                            <span>Xuất phát điểm</span>
+                        </button>
+                        <button aria-pressed="false" type="button" onclick="filterEra(this, 'cau-lac-bo')"
+                            class="era-btn">
+                            <span>Câu lạc bộ</span>
+                        </button>
+                        <button aria-pressed="false" type="button" onclick="filterEra(this, 'doi-tuyen')"
+                            class="era-btn">
+                            <span>Đội tuyển quê hương</span>
+                        </button>
+                        <button aria-pressed="false" type="button" onclick="filterEra(this, 'ky-luc')" class="era-btn">
+                            <span>3 Kỷ lục vĩ đại</span>
+                        </button>
+                        <button aria-pressed="false" type="button" onclick="filterEra(this, 'doi-tu')" class="era-btn">
+                            <span>Đời tư</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-Part Story & 1-Sentence Summary -->
+            <section class="container story-section">
+
+                <!-- 1. Xuất phát điểm như phim -->
+                <article data-era="xuat-phat" class="era-card">
+                    <header class="era-card__header">
+                        <div class="era-card__heading">
+                            <span class="era-card__eyebrow era-card__eyebrow--secondary tabular-nums">PHẦN 01 ·
+                                1987–2000</span>
+                            <h2 class="era-card__title">1. Xuất phát điểm như phim (Vượt qua bệnh tật)</h2>
+                        </div>
+                        <span class="material-symbols-outlined era-card__icon era-card__icon--secondary"
+                            aria-hidden="true">auto_stories</span>
+                    </header>
+                    <div class="story-grid">
+                        <div class="story-item">
+                            <h3 class="story-item__title">Tuổi thơ &amp; Bà ngoại</h3>
+                            <p class="story-item__desc">Messi tên đầy đủ là Lionel Andrés Messi, sinh năm 1987 trong một
+                                gia đình nghèo ở Argentina. Từ nhỏ anh đã đá bóng cực giỏi nhờ được bà ngoại dẫn đi tập.
+                            </p>
+                        </div>
+                        <div class="story-item">
+                            <h3 class="story-item__title">Biến cố</h3>
+                            <p class="story-item__desc">Năm 10 tuổi, anh mắc bệnh thiếu hormone tăng trưởng (nếu không
+                                tiêm thuốc mỗi ngày, anh sẽ không thể cao lớn bình thường). Gia đình anh quá nghèo không
+                                trả nổi tiền thuốc.</p>
+                        </div>
+                        <div class="story-item story-item--accent">
+                            <h3 class="story-item__title">Phép màu</h3>
+                            <p class="story-item__desc">Năm 13 tuổi, đội bóng khổng lồ Barcelona (Tây Ban Nha) thấy
+                                Messi đá quá hay nên lập tức ký hợp đồng (ngay trên một tờ giấy ăn), trả toàn bộ tiền
+                                chữa bệnh và đưa cả nhà anh sang Tây Ban Nha sinh sống.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Sự nghiệp ở cấp câu lạc bộ -->
+                <article data-era="cau-lac-bo" class="era-card">
+                    <header class="era-card__header">
+                        <div class="era-card__heading">
+                            <span class="era-card__eyebrow era-card__eyebrow--primary tabular-nums">PHẦN 02 · CÂU LẠC
+                                BỘ</span>
+                            <h2 class="era-card__title">2. Sự nghiệp ở cấp câu lạc bộ (Thống trị thế giới)</h2>
+                        </div>
+                        <span class="material-symbols-outlined era-card__icon era-card__icon--primary"
+                            aria-hidden="true">stadium</span>
+                    </header>
+                    <div class="story-grid">
+                        <div class="story-item">
+                            <h3 class="story-item__title">Barcelona (21 năm)</h3>
+                            <p class="story-item__desc">Nơi Messi lớn lên và trở thành huyền thoại. Anh phá vỡ hàng loạt
+                                kỷ lục, ghi gần 700 bàn thắng và giành mọi danh hiệu lớn nhỏ. Năm 2021, anh buộc phải
+                                rời đi trong nước mắt vì đội bóng gặp khủng hoảng tài chính.</p>
+                        </div>
+                        <div class="story-item">
+                            <h3 class="story-item__title">PSG (Pháp - 2 năm)</h3>
+                            <p class="story-item__desc">Một chặng dừng chân ngắn, anh vẫn giành thêm chức vô địch nước
+                                Pháp.</p>
+                        </div>
+                        <div class="story-item">
+                            <h3 class="story-item__title">Inter Miami (Mỹ - từ 2023 đến nay)</h3>
+                            <p class="story-item__desc">Ở tuổi gần 40, anh sang Mỹ chơi bóng để gần gia đình nhưng vẫn
+                                quá đẳng cấp, biến một đội bóng yếu thành nhà vô địch nước Mỹ (MLS Cup) và 3 năm liên
+                                tiếp là cầu thủ hay nhất giải.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Hành trình cùng đội tuyển quê hương -->
+                <article data-era="doi-tuyen" class="era-card">
+                    <header class="era-card__header">
+                        <div class="era-card__heading">
+                            <span class="era-card__eyebrow era-card__eyebrow--secondary tabular-nums">PHẦN 03 ·
+                                ARGENTINA</span>
+                            <h2 class="era-card__title">3. Hành trình cùng đội tuyển quê hương (Từ vực sâu lên đỉnh cao)
+                            </h2>
+                        </div>
+                        <span class="material-symbols-outlined era-card__icon era-card__icon--secondary"
+                            aria-hidden="true">emoji_events</span>
+                    </header>
+                    <div class="story-grid">
+                        <div class="story-item">
+                            <h3 class="story-item__title">Giai đoạn lận đận</h3>
+                            <p class="story-item__desc">Dù rất thành công ở câu lạc bộ, Messi từng rất lận đận khi khoác
+                                áo quê hương Argentina: anh thua liên tiếp 3 trận chung kết lớn, bị chỉ trích nặng nề và
+                                từng khóc xin nghỉ.</p>
+                        </div>
+                        <div class="story-item story-item--accent">
+                            <h3 class="story-item__title">Cái kết có hậu</h3>
+                            <p class="story-item__desc">Nhờ kiên trì không bỏ cuộc, anh đã đưa Argentina vô địch Nam Mỹ
+                                (2021, 2024) và đặc biệt là vô địch World Cup 2022 — chiếc cúp danh giá nhất hành tinh
+                                mà mọi cầu thủ đều mơ ước.</p>
+                        </div>
+                        <div class="story-item">
+                            <h3 class="story-item__title">Lời chia tay năm 2026</h3>
+                            <p class="story-item__desc">Năm 2026 (ở tuổi 39), anh vẫn đưa Argentina vào tới chung kết
+                                World Cup một lần nữa trước khi chính thức chia tay đội tuyển quốc gia.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Vì sao Messi được gọi là vĩ đại nhất? -->
+                <article data-era="ky-luc" class="era-card">
+                    <header class="era-card__header">
+                        <div class="era-card__heading">
+                            <span class="era-card__eyebrow era-card__eyebrow--primary tabular-nums">PHẦN 04 · 3 KỶ LỤC
+                                VÔ TIỀN KHOÁNG HẬU</span>
+                            <h2 class="era-card__title">4. Vì sao Messi được gọi là vĩ đại nhất?</h2>
+                        </div>
+                        <span class="material-symbols-outlined era-card__icon era-card__icon--primary"
+                            aria-hidden="true">military_tech</span>
+                    </header>
+                    <p class="era-card__intro">
+                        Nếu không rành bóng đá, bạn chỉ cần nhớ 3 kỷ lục “vô tiền khoáng hậu” này:
+                    </p>
+                    <div class="story-grid">
+                        <div class="story-item">
+                            <span class="story-item__stat tabular-nums">48</span>
+                            <h3 class="story-item__title story-item__title--surface">Nhiều danh hiệu nhất lịch sử</h3>
+                            <p class="story-item__desc">48 chiếc cúp lớn nhỏ.</p>
+                        </div>
+                        <div class="story-item">
+                            <span class="story-item__stat tabular-nums">08</span>
+                            <h3 class="story-item__title story-item__title--surface">8 lần giành Quả bóng Vàng</h3>
+                            <p class="story-item__desc">Đây là giải thưởng danh giá nhất dành cho cầu thủ giỏi nhất thế
+                                giới mỗi năm (không ai trong lịch sử có nhiều bằng anh).</p>
+                        </div>
+                        <div class="story-item">
+                            <span class="story-item__stat tabular-nums">930+</span>
+                            <h3 class="story-item__title story-item__title--surface">Vua ghi bàn &amp; kiến tạo</h3>
+                            <p class="story-item__desc">Ghi hơn 930 bàn thắng và là người chuyền bóng cho đồng đội ghi
+                                bàn nhiều nhất lịch sử.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Đời tư: "Người đàn ông của gia đình" -->
+                <article data-era="doi-tu" class="era-card">
+                    <header class="era-card__header">
+                        <div class="era-card__heading">
+                            <span class="era-card__eyebrow era-card__eyebrow--secondary tabular-nums">PHẦN 05 · ĐỜI
+                                TƯ</span>
+                            <h2 class="era-card__title">5. Đời tư: “Người đàn ông của gia đình”</h2>
+                        </div>
+                        <span class="material-symbols-outlined era-card__icon era-card__icon--secondary"
+                            aria-hidden="true">favorite</span>
+                    </header>
+                    <p class="era-card__prose">
+                        Khác với hình ảnh siêu sao hay dính scandal, Messi cực kỳ kín tiếng, hiền lành và chung thủy.
+                        Anh kết hôn với Antonela — cô bạn hàng xóm quen từ năm 5 tuổi, có 3 cậu con trai và rất tích cực
+                        làm từ thiện cho trẻ em nghèo.
+                    </p>
+                </article>
+
+                <!-- Tóm lại trong 1 câu -->
+                <aside class="summary-card">
+                    <div class="summary-card__header">
+                        <span class="material-symbols-outlined summary-card__icon"
+                            aria-hidden="true">format_quote</span>
+                        <span class="summary-card__label">Tóm lại trong 1 câu</span>
+                    </div>
+                    <p class="summary-card__quote">
+                        Messi là cậu bé nghèo từng bị bệnh còi xương, được cứu bởi tài năng thiên bẩm, kiên trì vượt qua
+                        mọi thất bại để trở thành cầu thủ bóng đá thành công nhất lịch sử nhân loại.
+                    </p>
+                </aside>
+
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <div class="footer-grid">
+                    <div class="footer-col footer-col--about">
+                        <div class="footer-brand">
+                            <img src="../assets/logo.png" alt="Logo Messi Fan Hub" class="footer-logo">
+                            <span class="footer-brand-name">Messi Fan Hub</span>
+                        </div>
+                        <p class="footer-desc">
+                            Messi Fan Hub là cộng đồng dành cho những người yêu mến Lionel Messi. Nơi bạn có thể khám
+                            phá hành trình sự nghiệp, tìm hiểu thành tích, cập nhật tin tức, xem những khoảnh khắc đáng
+                            nhớ và kết nối với người hâm mộ trên khắp thế giới.
+                        </p>
+                    </div>
+
+                    <div class="footer-col footer-col--links">
+                        <h3 class="footer-heading">Liên kết nhanh</h3>
+                        <nav aria-label="Liên kết nhanh" class="footer-links">
+                            <a href="trang chu.html" class="footer-link">Trang chủ</a>
+                            <a href="kham pha.html" class="footer-link">Khám phá</a>
+                            <a href="thanh tich.html" class="footer-link">Thành tích</a>
+                            <a href="tin tuc.html" class="footer-link">Tin tức</a>
+                            <a href="hinh anh&amp;video.html" class="footer-link">Thư viện</a>
+                        </nav>
+                    </div>
+
+                    <div class="footer-col footer-col--info">
+                        <h3 class="footer-heading">Thông tin</h3>
+                        <nav aria-label="Thông tin" class="footer-links">
+                            <a href="kham pha.html" class="footer-link">Giới thiệu</a>
+                            <a href="#dieu-khoan" class="footer-link">Điều khoản</a>
+                            <a href="#bao-mat" class="footer-link">Bảo mật</a>
+                        </nav>
+                    </div>
+
+                    <div class="footer-col footer-col--contact">
+                        <div class="footer-contact-group">
+                            <h3 class="footer-heading">Liên hệ</h3>
+                            <a href="mailto:dangmessi10diem@gmail.com" class="footer-email">Email:
+                                dangmessi10diem@gmail.com</a>
+                        </div>
+                        <div class="footer-contact-group">
+                            <h3 class="footer-heading">Mạng xã hội</h3>
+                            <div class="footer-socials">
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                                    class="footer-link">Facebook</a>
+                                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                                    class="footer-link">Instagram</a>
+                                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                                    class="footer-link">YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="footer-copy">© 2026 Messi Fan Hub</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" hidden class="modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="auth-modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="auth-modal-title" class="modal-title">Đăng nhập</h2>
+                <button type="button" onclick="closeAuthModal()" aria-label="Đóng hộp thoại" class="modal-close">
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </button>
+            </div>
+            <form onsubmit="handleAuthSubmit(event)" class="auth-form">
+                <div id="auth-name-group" hidden class="form-field">
+                    <label for="auth-name" class="form-label">Họ và tên</label>
+                    <input id="auth-name" type="text" placeholder="Nguyễn Văn A" class="form-input">
+                </div>
+                <div class="form-field">
+                    <label for="auth-email" class="form-label">Email</label>
+                    <input id="auth-email" type="email" required placeholder="fan.m10@gmail.com" class="form-input">
+                </div>
+                <div class="form-field">
+                    <label for="auth-password" class="form-label">Mật khẩu</label>
+                    <input id="auth-password" type="password" required placeholder="••••••••" class="form-input">
+                </div>
+                <button id="auth-submit-btn" type="submit" class="btn btn--primary btn--full auth-submit">
+                    <span>Đăng nhập</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openAuthModal(mode) {
+            const modal = document.getElementById('auth-modal');
+            const title = document.getElementById('auth-modal-title');
+            const nameGroup = document.getElementById('auth-name-group');
+            const submitSpan = document.querySelector('#auth-submit-btn span');
+            if (mode === 'register') {
+                title.textContent = 'Đăng kí thành viên';
+                submitSpan.textContent = 'Tạo tài khoản';
+                nameGroup.hidden = false;
+            } else {
+                title.textContent = 'Đăng nhập';
+                submitSpan.textContent = 'Đăng nhập';
+                nameGroup.hidden = true;
+            }
+            modal.hidden = false;
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').hidden = true;
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            closeAuthModal();
+            const feedback = document.getElementById('search-feedback');
+            document.getElementById('search-feedback-text').textContent = 'Chào mừng bạn đến với cộng đồng Messi Fan Hub!';
+            feedback.hidden = false;
+        }
+
+        document.getElementById('global-search-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const q = document.getElementById('search-input-01').value.trim();
+            const feedback = document.getElementById('search-feedback');
+            document.getElementById('search-feedback-text').textContent = q
+                ? 'Đang hiển thị kết quả liên quan đến: "' + q + '"'
+                : 'Vui lòng nhập từ khóa để tìm kiếm.';
+            feedback.hidden = false;
+        });
+
+        function filterEra(btn, era) {
+            document.querySelectorAll('.era-btn').forEach(function (chip) {
+                chip.setAttribute('aria-pressed', 'false');
+                chip.classList.remove('era-btn--active');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.add('era-btn--active');
+
+            document.querySelectorAll('.era-card').forEach(function (card) {
+                card.hidden = era !== 'all' && card.getAttribute('data-era') !== era;
+            });
+        }
+    </script>
+</body>
+
+</html>

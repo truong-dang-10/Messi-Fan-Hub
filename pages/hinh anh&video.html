@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messi Fan Hub — Hình ảnh &amp; Video</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/hinh-anh-video.css">
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Top Navigation Shell -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="trang chu.html" class="brand-link">
+          <img src="../assets/logo.png" alt="Logo Messi Fan Hub" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-name">Messi Fan Hub</span>
+            <span class="brand-tagline">Cộng đồng M10</span>
+          </div>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="nav-desktop">
+          <a href="trang chu.html" class="nav-link">Trang chủ</a>
+          <a href="kham pha.html" class="nav-link">Khám phá</a>
+          <a href="thanh tich.html" class="nav-link">Thành tích</a>
+          <a href="tin tuc.html" class="nav-link">Tin tức</a>
+          <a href="hinh anh&amp;video.html" class="nav-link nav-link--active">Hình ảnh &amp; Video</a>
+          <a href="tuong tac.html" class="nav-link">Tương tác</a>
+        </nav>
+
+        <div class="header-actions">
+          <form id="global-search-form" role="search" class="search-form">
+            <input
+              id="search-input-01"
+              type="search"
+              aria-label="Tìm kiếm nội dung"
+              placeholder="Tìm kiếm..."
+              class="search-input"
+            >
+            <button type="submit" aria-label="Tìm kiếm" class="search-submit">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <button type="button" onclick="openAuthModal('login')" class="btn btn--secondary btn--sm">
+            <span>Đăng nhập</span>
+          </button>
+
+          <button type="button" onclick="openAuthModal('register')" class="btn btn--primary btn--sm">
+            <span>Đăng kí</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Điều hướng di động" class="nav-mobile">
+        <a href="trang chu.html" class="nav-mobile-link">Trang chủ</a>
+        <a href="kham pha.html" class="nav-mobile-link">Khám phá</a>
+        <a href="thanh tich.html" class="nav-mobile-link">Thành tích</a>
+        <a href="tin tuc.html" class="nav-mobile-link">Tin tức</a>
+        <a href="hinh anh&amp;video.html" class="nav-mobile-link nav-mobile-link--active">Hình ảnh &amp; Video</a>
+        <a href="tuong tac.html" class="nav-mobile-link">Tương tác</a>
+      </nav>
+    </header>
+
+    <div id="search-feedback" hidden class="feedback-banner">
+      <div class="container feedback-banner__inner">
+        <p id="search-feedback-text" class="feedback-banner__text"></p>
+        <button type="button" onclick="document.getElementById('search-feedback').hidden = true" class="feedback-banner__close">Đóng</button>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <!-- Page Banner -->
+      <section class="page-banner">
+        <div class="container page-banner__inner">
+          <span class="page-banner__kicker">Thư viện đa phương tiện</span>
+          <h1 class="page-banner__title">
+            Hình Ảnh &amp; Video Chọn Lọc
+          </h1>
+          <p class="page-banner__desc">
+            Thước phim highlight độ nét cao và bộ sưu tập ảnh giàu cảm xúc qua từng trận cầu đỉnh cao.
+          </p>
+        </div>
+      </section>
+
+      <!-- Video Highlight Showcase -->
+      <section class="container video-section">
+        <div class="video-layout">
+          <div class="video-feature">
+            <div class="video-feature__stage">
+              <video id="featured-video" controls preload="metadata" class="video-feature__player">
+                <source id="featured-video-src" src="../assets/những pha đá phạt của messi.mp4" type="video/mp4">
+                Trình duyệt của bạn không hỗ trợ phát video.
+              </video>
+            </div>
+            <div class="video-feature__body">
+              <h2 id="featured-video-title" class="video-feature__title">Những pha đá phạt của Messi</h2>
+              <p id="featured-video-desc" class="video-feature__desc">Tuyển tập những cú cứa lòng không thể cản phá mang thương hiệu M10.</p>
+            </div>
+          </div>
+
+          <div class="playlist-col">
+            <h2 class="playlist-heading">Danh sách phát đề xuất</h2>
+            <button
+              type="button"
+              class="playlist-item playlist-item--active"
+              onclick="selectVideo(this, '../assets/những pha đá phạt của messi.mp4', 'Những pha đá phạt của Messi', 'Tuyển tập những cú cứa lòng không thể cản phá mang thương hiệu M10.')"
+            >
+              <video preload="metadata" muted class="playlist-item__thumb">
+                <source src="../assets/những pha đá phạt của messi.mp4" type="video/mp4">
+              </video>
+              <div class="playlist-item__info">
+                <span class="playlist-item__title">Những pha đá phạt của Messi</span>
+                <span class="playlist-item__duration playlist-item__duration--primary">Video 01</span>
+              </div>
+            </button>
+            <button
+              type="button"
+              class="playlist-item"
+              onclick="selectVideo(this, '../assets/messi_solo_1_phut.mp4', 'Những pha solo của Messi', 'Những pha đi bóng qua hàng loạt hậu vệ làm nên thương hiệu Lionel Messi.')"
+            >
+              <video preload="metadata" muted class="playlist-item__thumb">
+                <source src="../assets/messi_solo_1_phut.mp4" type="video/mp4">
+              </video>
+              <div class="playlist-item__info">
+                <span class="playlist-item__title">Những pha solo của Messi</span>
+                <span class="playlist-item__duration playlist-item__duration--secondary">Video 02</span>
+              </div>
+            </button>
+            <button
+              type="button"
+              class="playlist-item"
+              onclick="selectVideo(this, '../assets/cú hattrick đầu tiên của messi.mp4', 'Messi 19 tuổi và cú Hattrick đầu tiên', 'Khoảnh khắc lịch sử khi Lionel Messi lập cú hat-trick đầu tiên trong sự nghiệp ở tuổi 19.')"
+            >
+              <video preload="metadata" muted class="playlist-item__thumb">
+                <source src="../assets/cú hattrick đầu tiên của messi.mp4" type="video/mp4">
+              </video>
+              <div class="playlist-item__info">
+                <span class="playlist-item__title">Messi 19 tuổi và cú Hattrick đầu tiên</span>
+                <span class="playlist-item__duration playlist-item__duration--secondary">Video 03</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Photo Gallery Grid -->
+      <section class="container gallery-section">
+        <h2 class="gallery-title">
+          Bộ Sưu Tập Ảnh
+        </h2>
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img
+              src="../assets/ảnh messi với cổ động viên.webp"
+              alt="Ảnh Messi với cổ động viên"
+              class="gallery-card__img"
+            >
+            <div class="gallery-card__body">
+              <span class="gallery-card__title">Messi với cổ động viên</span>
+              <span class="gallery-card__tag gallery-card__tag--secondary">Cổ động viên</span>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img
+              src="../assets/bản lĩnh của nhà vua.jfif"
+              alt="Bản lĩnh của nhà vua"
+              class="gallery-card__img gallery-card__img--contain"
+            >
+            <div class="gallery-card__body">
+              <span class="gallery-card__title">Bản lĩnh của nhà vua</span>
+              <span class="gallery-card__tag gallery-card__tag--primary">Khoảnh khắc</span>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img
+              src="../assets/lionel messi-world cup 2022.jpeg"
+              alt="Lionel Messi vô địch World Cup 2022"
+              class="gallery-card__img"
+            >
+            <div class="gallery-card__body">
+              <span class="gallery-card__title">Lionel Messi — World Cup 2022</span>
+              <span class="gallery-card__tag gallery-card__tag--primary">World Cup 2022</span>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img
+              src="../assets/messi và danh hiệu.jfif"
+              alt="Messi và danh hiệu"
+              class="gallery-card__img"
+            >
+            <div class="gallery-card__body">
+              <span class="gallery-card__title">Messi và danh hiệu</span>
+              <span class="gallery-card__tag gallery-card__tag--secondary">Danh hiệu</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col footer-col--about">
+            <div class="footer-brand">
+              <img src="../assets/logo.png" alt="Logo Messi Fan Hub" class="footer-logo">
+              <span class="footer-brand-name">Messi Fan Hub</span>
+            </div>
+            <p class="footer-desc">
+              Messi Fan Hub là cộng đồng dành cho những người yêu mến Lionel Messi. Nơi bạn có thể khám phá hành trình sự nghiệp, tìm hiểu thành tích, cập nhật tin tức, xem những khoảnh khắc đáng nhớ và kết nối với người hâm mộ trên khắp thế giới.
+            </p>
+          </div>
+
+          <div class="footer-col footer-col--links">
+            <h3 class="footer-heading">Liên kết nhanh</h3>
+            <nav aria-label="Liên kết nhanh" class="footer-links">
+              <a href="trang chu.html" class="footer-link">Trang chủ</a>
+              <a href="kham pha.html" class="footer-link">Khám phá</a>
+              <a href="thanh tich.html" class="footer-link">Thành tích</a>
+              <a href="tin tuc.html" class="footer-link">Tin tức</a>
+              <a href="hinh anh&amp;video.html" class="footer-link">Thư viện</a>
+            </nav>
+          </div>
+
+          <div class="footer-col footer-col--info">
+            <h3 class="footer-heading">Thông tin</h3>
+            <nav aria-label="Thông tin" class="footer-links">
+              <a href="kham pha.html" class="footer-link">Giới thiệu</a>
+              <a href="#dieu-khoan" class="footer-link">Điều khoản</a>
+              <a href="#bao-mat" class="footer-link">Bảo mật</a>
+            </nav>
+          </div>
+
+          <div class="footer-col footer-col--contact">
+            <div class="footer-contact-group">
+              <h3 class="footer-heading">Liên hệ</h3>
+              <a href="mailto:dangmessi10diem@gmail.com" class="footer-email">Email: dangmessi10diem@gmail.com</a>
+            </div>
+            <div class="footer-contact-group">
+              <h3 class="footer-heading">Mạng xã hội</h3>
+              <div class="footer-socials">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-link">Facebook</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2026 Messi Fan Hub</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" hidden class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="auth-modal-title" class="modal-title">Đăng nhập</h2>
+        <button type="button" onclick="closeAuthModal()" aria-label="Đóng hộp thoại" class="modal-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)" class="auth-form">
+        <div id="auth-name-group" hidden class="form-field">
+          <label for="auth-name" class="form-label">Họ và tên</label>
+          <input id="auth-name" type="text" placeholder="Nguyễn Văn A" class="form-input">
+        </div>
+        <div class="form-field">
+          <label for="auth-email" class="form-label">Email</label>
+          <input id="auth-email" type="email" required placeholder="fan.m10@gmail.com" class="form-input">
+        </div>
+        <div class="form-field">
+          <label for="auth-password" class="form-label">Mật khẩu</label>
+          <input id="auth-password" type="password" required placeholder="••••••••" class="form-input">
+        </div>
+        <button id="auth-submit-btn" type="submit" class="btn btn--primary btn--full auth-submit">
+          <span>Đăng nhập</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openAuthModal(mode) {
+      const modal = document.getElementById('auth-modal');
+      const title = document.getElementById('auth-modal-title');
+      const nameGroup = document.getElementById('auth-name-group');
+      const submitSpan = document.querySelector('#auth-submit-btn span');
+      if (mode === 'register') {
+        title.textContent = 'Đăng kí thành viên';
+        submitSpan.textContent = 'Tạo tài khoản';
+        nameGroup.hidden = false;
+      } else {
+        title.textContent = 'Đăng nhập';
+        submitSpan.textContent = 'Đăng nhập';
+        nameGroup.hidden = true;
+      }
+      modal.hidden = false;
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').hidden = true;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      closeAuthModal();
+      const feedback = document.getElementById('search-feedback');
+      document.getElementById('search-feedback-text').textContent = 'Chào mừng bạn đến với cộng đồng Messi Fan Hub!';
+      feedback.hidden = false;
+    }
+
+    function selectVideo(btn, src, title, desc) {
+      const player = document.getElementById('featured-video');
+      const source = document.getElementById('featured-video-src');
+      source.src = src;
+      player.load();
+      player.play();
+
+      document.getElementById('featured-video-title').textContent = title;
+      document.getElementById('featured-video-desc').textContent = desc;
+
+      document.querySelectorAll('.playlist-item').forEach(function(item) {
+        item.classList.remove('playlist-item--active');
+      });
+      btn.classList.add('playlist-item--active');
+    }
+
+    document.getElementById('global-search-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const q = document.getElementById('search-input-01').value.trim();
+      const feedback = document.getElementById('search-feedback');
+      document.getElementById('search-feedback-text').textContent = q
+        ? 'Đang hiển thị kết quả liên quan đến: "' + q + '"'
+        : 'Vui lòng nhập từ khóa để tìm kiếm.';
+      feedback.hidden = false;
+    });
+  </script>
+</body>
+</html>

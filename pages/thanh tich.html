@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messi Fan Hub — Thành tích</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/thanh-tich.css">
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Top Navigation Shell -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="trang chu.html" class="brand-link">
+          <img src="../assets/logo.png" alt="Logo Messi Fan Hub" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-name">Messi Fan Hub</span>
+            <span class="brand-tagline">Cộng đồng M10</span>
+          </div>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="nav-desktop">
+          <a href="trang chu.html" class="nav-link">Trang chủ</a>
+          <a href="kham pha.html" class="nav-link">Khám phá</a>
+          <a href="thanh tich.html" class="nav-link nav-link--active">Thành tích</a>
+          <a href="tin tuc.html" class="nav-link">Tin tức</a>
+          <a href="hinh anh&amp;video.html" class="nav-link">Hình ảnh &amp; Video</a>
+          <a href="tuong tac.html" class="nav-link">Tương tác</a>
+        </nav>
+
+        <div class="header-actions">
+          <form id="global-search-form" role="search" class="search-form">
+            <input
+              id="search-input-01"
+              type="search"
+              aria-label="Tìm kiếm nội dung"
+              placeholder="Tìm kiếm..."
+              class="search-input"
+            >
+            <button type="submit" aria-label="Tìm kiếm" class="search-submit">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <button type="button" onclick="openAuthModal('login')" class="btn btn--secondary btn--sm">
+            <span>Đăng nhập</span>
+          </button>
+
+          <button type="button" onclick="openAuthModal('register')" class="btn btn--primary btn--sm">
+            <span>Đăng kí</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Điều hướng di động" class="nav-mobile">
+        <a href="trang chu.html" class="nav-mobile-link">Trang chủ</a>
+        <a href="kham pha.html" class="nav-mobile-link">Khám phá</a>
+        <a href="thanh tich.html" class="nav-mobile-link nav-mobile-link--active">Thành tích</a>
+        <a href="tin tuc.html" class="nav-mobile-link">Tin tức</a>
+        <a href="hinh anh&amp;video.html" class="nav-mobile-link">Hình ảnh &amp; Video</a>
+        <a href="tuong tac.html" class="nav-mobile-link">Tương tác</a>
+      </nav>
+    </header>
+
+    <div id="search-feedback" hidden class="feedback-banner">
+      <div class="container feedback-banner__inner">
+        <p id="search-feedback-text" class="feedback-banner__text"></p>
+        <button type="button" onclick="document.getElementById('search-feedback').hidden = true" class="feedback-banner__close">Đóng</button>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <!-- Page Banner + Trophy Metrics -->
+      <section class="page-banner">
+        <div class="container page-banner__inner">
+          <div class="page-banner__copy">
+            <span class="page-banner__kicker">Phòng truyền thống M10</span>
+            <h1 class="page-banner__title">
+              Bảng Vàng Thành Tích &amp; Kỷ Lục
+            </h1>
+            <p class="page-banner__desc">
+              Cầu thủ giành nhiều danh hiệu nhất lịch sử bóng đá thế giới với những cột mốc vô tiền khoáng hậu.
+            </p>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="stat-value stat-value--primary tabular-nums">46</span>
+              <span class="metric-label">Danh hiệu tập thể</span>
+            </div>
+            <div class="metric-card">
+              <span class="stat-value stat-value--primary tabular-nums">08</span>
+              <span class="metric-label">Quả Bóng Vàng</span>
+            </div>
+            <div class="metric-card">
+              <span class="stat-value stat-value--secondary tabular-nums">06</span>
+              <span class="metric-label">Chiếc Giày Vàng</span>
+            </div>
+            <div class="metric-card">
+              <span class="stat-value stat-value--secondary tabular-nums">02</span>
+              <span class="metric-label">QBV World Cup</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filterable Trophy Cabinet -->
+      <section class="container trophy-section">
+        <div class="section-header">
+          <h2 class="section-title">Các Thành Tích Nổi Bật</h2>
+          <div class="filter-chips" role="group" aria-label="Lọc loại thành tích">
+            <button aria-pressed="true" type="button" onclick="filterTrophies(this, 'all')" class="trophy-chip trophy-chip--active">
+              <span>Tất cả</span>
+            </button>
+            <button aria-pressed="false" type="button" onclick="filterTrophies(this, 'team')" class="trophy-chip">
+              <span>Tập thể</span>
+            </button>
+            <button aria-pressed="false" type="button" onclick="filterTrophies(this, 'individual')" class="trophy-chip">
+              <span>Cá nhân</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="trophy-grid">
+          <article data-cat="team" class="trophy-card">
+            <header class="trophy-card__header">
+              <h3 class="trophy-card__title">FIFA World Cup</h3>
+              <span class="stat-value stat-value--primary tabular-nums">01</span>
+            </header>
+            <p class="trophy-card__desc">Vô địch cùng ĐT Argentina năm 2022 tại Qatar (7 bàn thắng, 3 kiến tạo).</p>
+          </article>
+
+          <article data-cat="team" class="trophy-card">
+            <header class="trophy-card__header">
+              <h3 class="trophy-card__title">Copa América</h3>
+              <span class="stat-value stat-value--primary tabular-nums">02</span>
+            </header>
+            <p class="trophy-card__desc">Đăng quang liên tiếp năm 2021 tại Brazil và năm 2024 tại Hoa Kỳ.</p>
+          </article>
+
+          <article data-cat="team" class="trophy-card">
+            <header class="trophy-card__header">
+              <h3 class="trophy-card__title">UEFA Champions League</h3>
+              <span class="stat-value stat-value--primary tabular-nums">04</span>
+            </header>
+            <p class="trophy-card__desc">Chinh phục đỉnh cao châu Âu cùng Barcelona các năm 2006, 2009, 2011 và 2015.</p>
+          </article>
+
+          <article data-cat="team" class="trophy-card">
+            <header class="trophy-card__header">
+              <h3 class="trophy-card__title">La Liga</h3>
+              <span class="stat-value stat-value--secondary tabular-nums">10</span>
+            </header>
+            <p class="trophy-card__desc">10 lần vô địch Tây Ban Nha và là chân sút vĩ đại nhất lịch sử giải đấu (474 bàn).</p>
+          </article>
+
+          <article data-cat="individual" class="trophy-card">
+            <header class="trophy-card__header">
+              <h3 class="trophy-card__title">Quả Bóng Vàng</h3>
+              <span class="stat-value stat-value--primary tabular-nums">08</span>
+            </header>
+            <p class="trophy-card__desc">2009, 2010, 2011, 2012, 2015, 2019, 2021 và 2023 — kỷ lục thế giới.</p>
+          </article>
+
+          <article data-cat="individual" class="trophy-card">
+            <header class="trophy-card__header">
+              <h3 class="trophy-card__title">91 Bàn Thắng / Năm</h3>
+              <span class="stat-value stat-value--secondary tabular-nums">91</span>
+            </header>
+            <p class="trophy-card__desc">Kỷ lục Guinness thế giới ghi nhiều bàn thắng nhất trong một năm dương lịch (2012).</p>
+          </article>
+
+          <article data-cat="individual" class="trophy-card">
+            <header class="trophy-card__header">
+              <h3 class="trophy-card__title">420+ Kiến Tạo</h3>
+              <span class="stat-value stat-value--primary tabular-nums">420+</span>
+            </header>
+            <p class="trophy-card__desc">Messi là cầu thủ nhiều pha kiến tạo chính thức nhất lịch sử bóng đá.</p>
+          </article>
+
+          <article data-cat="individual" class="trophy-card">
+            <header class="trophy-card__header">
+              <h3 class="trophy-card__title">6 Kỳ World Cup</h3>
+              <span class="stat-value stat-value--secondary tabular-nums">06</span>
+            </header>
+            <p class="trophy-card__desc">Cầu thủ duy nhất kiến tạo ở 6 kỳ World Cup khác nhau và cùng Cristiano Ronaldo giữ kỷ lục tham dự 6 kỳ World Cup.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col footer-col--about">
+            <div class="footer-brand">
+              <img src="../assets/logo.png" alt="Logo Messi Fan Hub" class="footer-logo">
+              <span class="footer-brand-name">Messi Fan Hub</span>
+            </div>
+            <p class="footer-desc">
+              Messi Fan Hub là cộng đồng dành cho những người yêu mến Lionel Messi. Nơi bạn có thể khám phá hành trình sự nghiệp, tìm hiểu thành tích, cập nhật tin tức, xem những khoảnh khắc đáng nhớ và kết nối với người hâm mộ trên khắp thế giới.
+            </p>
+          </div>
+
+          <div class="footer-col footer-col--links">
+            <h3 class="footer-heading">Liên kết nhanh</h3>
+            <nav aria-label="Liên kết nhanh" class="footer-links">
+              <a href="trang chu.html" class="footer-link">Trang chủ</a>
+              <a href="kham pha.html" class="footer-link">Khám phá</a>
+              <a href="thanh tich.html" class="footer-link">Thành tích</a>
+              <a href="tin tuc.html" class="footer-link">Tin tức</a>
+              <a href="hinh anh&amp;video.html" class="footer-link">Thư viện</a>
+            </nav>
+          </div>
+
+          <div class="footer-col footer-col--info">
+            <h3 class="footer-heading">Thông tin</h3>
+            <nav aria-label="Thông tin" class="footer-links">
+              <a href="kham pha.html" class="footer-link">Giới thiệu</a>
+              <a href="#dieu-khoan" class="footer-link">Điều khoản</a>
+              <a href="#bao-mat" class="footer-link">Bảo mật</a>
+            </nav>
+          </div>
+
+          <div class="footer-col footer-col--contact">
+            <div class="footer-contact-group">
+              <h3 class="footer-heading">Liên hệ</h3>
+              <a href="mailto:dangmessi10diem@gmail.com" class="footer-email">Email: dangmessi10diem@gmail.com</a>
+            </div>
+            <div class="footer-contact-group">
+              <h3 class="footer-heading">Mạng xã hội</h3>
+              <div class="footer-socials">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-link">Facebook</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2026 Messi Fan Hub</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" hidden class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="auth-modal-title" class="modal-title">Đăng nhập</h2>
+        <button type="button" onclick="closeAuthModal()" aria-label="Đóng hộp thoại" class="modal-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)" class="auth-form">
+        <div id="auth-name-group" hidden class="form-field">
+          <label for="auth-name" class="form-label">Họ và tên</label>
+          <input id="auth-name" type="text" placeholder="Nguyễn Văn A" class="form-input">
+        </div>
+        <div class="form-field">
+          <label for="auth-email" class="form-label">Email</label>
+          <input id="auth-email" type="email" required placeholder="fan.m10@gmail.com" class="form-input">
+        </div>
+        <div class="form-field">
+          <label for="auth-password" class="form-label">Mật khẩu</label>
+          <input id="auth-password" type="password" required placeholder="••••••••" class="form-input">
+        </div>
+        <button id="auth-submit-btn" type="submit" class="btn btn--primary btn--full auth-submit">
+          <span>Đăng nhập</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openAuthModal(mode) {
+      const modal = document.getElementById('auth-modal');
+      const title = document.getElementById('auth-modal-title');
+      const nameGroup = document.getElementById('auth-name-group');
+      const submitSpan = document.querySelector('#auth-submit-btn span');
+      if (mode === 'register') {
+        title.textContent = 'Đăng kí thành viên';
+        submitSpan.textContent = 'Tạo tài khoản';
+        nameGroup.hidden = false;
+      } else {
+        title.textContent = 'Đăng nhập';
+        submitSpan.textContent = 'Đăng nhập';
+        nameGroup.hidden = true;
+      }
+      modal.hidden = false;
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').hidden = true;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      closeAuthModal();
+      const feedback = document.getElementById('search-feedback');
+      document.getElementById('search-feedback-text').textContent = 'Chào mừng bạn đến với cộng đồng Messi Fan Hub!';
+      feedback.hidden = false;
+    }
+
+    document.getElementById('global-search-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const q = document.getElementById('search-input-01').value.trim();
+      const feedback = document.getElementById('search-feedback');
+      document.getElementById('search-feedback-text').textContent = q
+        ? 'Đang hiển thị kết quả liên quan đến: "' + q + '"'
+        : 'Vui lòng nhập từ khóa để tìm kiếm.';
+      feedback.hidden = false;
+    });
+
+    function filterTrophies(btn, cat) {
+      document.querySelectorAll('.trophy-chip').forEach(function(chip) {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.classList.remove('trophy-chip--active');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('trophy-chip--active');
+
+      document.querySelectorAll('.trophy-card').forEach(function(card) {
+        card.hidden = cat !== 'all' && card.getAttribute('data-cat') !== cat;
+      });
+    }
+  </script>
+</body>
+</html>

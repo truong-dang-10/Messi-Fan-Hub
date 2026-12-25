@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messi Fan Hub — Tương tác</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tuong-tac.css">
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Top Navigation Shell -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="trang chu.html" class="brand-link">
+          <img src="../assets/logo.png" alt="Logo Messi Fan Hub" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-name">Messi Fan Hub</span>
+            <span class="brand-tagline">Cộng đồng M10</span>
+          </div>
+        </a>
+
+        <nav aria-label="Điều hướng chính" class="nav-desktop">
+          <a href="trang chu.html" class="nav-link">Trang chủ</a>
+          <a href="kham pha.html" class="nav-link">Khám phá</a>
+          <a href="thanh tich.html" class="nav-link">Thành tích</a>
+          <a href="tin tuc.html" class="nav-link">Tin tức</a>
+          <a href="hinh anh&amp;video.html" class="nav-link">Hình ảnh &amp; Video</a>
+          <a href="tuong tac.html" class="nav-link nav-link--active">Tương tác</a>
+        </nav>
+
+        <div class="header-actions" id="header-auth-controls">
+          <form id="global-search-form" role="search" class="search-form">
+            <input id="search-input-01" type="search" aria-label="Tìm kiếm nội dung" placeholder="Tìm kiếm..." class="search-input">
+            <button type="submit" aria-label="Tìm kiếm" class="search-submit">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            </button>
+          </form>
+          <button id="header-login-btn" type="button" onclick="openAuthModal('login')" class="btn btn--secondary btn--sm">
+            <span>Đăng nhập</span>
+          </button>
+          <button id="header-register-btn" type="button" onclick="openAuthModal('register')" class="btn btn--primary btn--sm">
+            <span>Đăng kí</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Điều hướng di động" class="nav-mobile">
+        <a href="trang chu.html" class="nav-mobile-link">Trang chủ</a>
+        <a href="kham pha.html" class="nav-mobile-link">Khám phá</a>
+        <a href="thanh tich.html" class="nav-mobile-link">Thành tích</a>
+        <a href="tin tuc.html" class="nav-mobile-link">Tin tức</a>
+        <a href="hinh anh&amp;video.html" class="nav-mobile-link">Hình ảnh &amp; Video</a>
+        <a href="tuong tac.html" class="nav-mobile-link nav-mobile-link--active">Tương tác</a>
+      </nav>
+    </header>
+
+    <!-- Toast / Feedback Banner -->
+    <div id="search-feedback" hidden class="feedback-banner">
+      <div class="container feedback-banner__inner">
+        <p id="search-feedback-text" class="feedback-banner__text"></p>
+        <button type="button" onclick="document.getElementById('search-feedback').hidden = true" class="feedback-banner__close">Đóng</button>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <!-- Community Header Strip -->
+      <section class="community-banner">
+        <div class="container community-banner__inner">
+          <div class="community-banner__copy">
+            <span class="community-banner__kicker">Mạng xã hội Fan M10</span>
+            <h1 class="community-banner__title">
+              Cộng Đồng Tương Tác Messi Fan Hub
+            </h1>
+            <p class="community-banner__desc">
+              Đăng tải khoảnh khắc, bày tỏ cảm xúc, thảo luận chuyên môn và bình chọn cùng hàng nghìn người hâm mộ.
+            </p>
+          </div>
+          <!-- Current Session Indicator -->
+          <div id="session-pill" class="session-pill">
+            <img id="session-avatar" src="../assets/logo.png" alt="Ảnh đại diện" class="session-avatar">
+            <div class="session-info">
+              <span id="session-name" class="session-name">Khách tham quan</span>
+              <button id="session-action-btn" type="button" onclick="openAuthModal('login')" class="session-action">Đăng nhập để đăng bài &amp; bình luận</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Social Grid -->
+      <section class="container social-layout">
+
+        <!-- LEFT COLUMN: Post Composer + News Feed -->
+        <div class="feed-col">
+
+          <!-- Post Composer Card -->
+          <div class="composer-card">
+            <div class="composer-top">
+              <button type="button" onclick="openCurrentUserProfile()" class="avatar-btn">
+                <img id="composer-avatar" src="../assets/logo.png" alt="Ảnh đại diện của bạn" class="composer-avatar">
+              </button>
+              <div class="composer-fields">
+                <div class="composer-user-row">
+                  <button type="button" onclick="openCurrentUserProfile()" id="composer-user-name" class="composer-user-name">Khách tham quan</button>
+                  <span id="composer-feeling-badge" hidden class="feeling-badge"></span>
+                </div>
+                <textarea id="post-composer-input" rows="3" placeholder="Bạn đang nghĩ gì về Messi? Hãy chia sẻ với cộng đồng..." class="composer-textarea"></textarea>
+              </div>
+            </div>
+
+            <!-- Media Attachment Preview -->
+            <div id="composer-media-preview" hidden class="composer-preview">
+              <img id="composer-img-preview" hidden src="" alt="Xem trước ảnh tải lên" class="composer-preview__img">
+              <video id="composer-video-preview" hidden controls class="composer-preview__video"></video>
+              <button type="button" onclick="clearComposerMedia()" aria-label="Xóa tệp đính kèm" class="composer-preview__clear">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <!-- Feeling Picker Drawer -->
+            <div id="composer-feeling-picker" hidden class="feeling-picker">
+              <span class="feeling-picker__label">Cảm xúc:</span>
+              <button type="button" onclick="selectFeeling('🔥 Hào hứng')" class="feeling-option">🔥 Hào hứng</button>
+              <button type="button" onclick="selectFeeling('❤️ Tự hào')" class="feeling-option">❤️ Tự hào</button>
+              <button type="button" onclick="selectFeeling('🏆 Hạnh phúc')" class="feeling-option">🏆 Hạnh phúc</button>
+              <button type="button" onclick="selectFeeling('😮 Kinh ngạc')" class="feeling-option">😮 Kinh ngạc</button>
+              <button type="button" onclick="selectFeeling('')" class="feeling-clear">Bỏ chọn</button>
+            </div>
+
+            <!-- Composer Action Bar -->
+            <div class="composer-actions">
+              <div class="composer-tools">
+                <input id="upload-image-input" type="file" accept="image/*" hidden onchange="handleMediaSelect(event, 'image')">
+                <input id="upload-video-input" type="file" accept="video/*" hidden onchange="handleMediaSelect(event, 'video')">
+
+                <button type="button" onclick="triggerMediaUpload('image')" class="composer-tool-btn composer-tool-btn--secondary">
+                  <span class="material-symbols-outlined" aria-hidden="true">image</span>
+                  <span>Ảnh</span>
+                </button>
+
+                <button type="button" onclick="triggerMediaUpload('video')" class="composer-tool-btn composer-tool-btn--primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">videocam</span>
+                  <span>Video</span>
+                </button>
+
+                <button type="button" onclick="toggleFeelingPicker()" class="composer-tool-btn composer-tool-btn--primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">mood</span>
+                  <span>Cảm xúc</span>
+                </button>
+              </div>
+
+              <button type="button" onclick="publishPost()" class="btn btn--primary btn--md">
+                <span>Đăng bài</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Feed Filter Bar -->
+          <div class="feed-header">
+            <h2 class="section-heading">Bảng Tin Cộng Đồng</h2>
+            <div class="feed-filters" role="group" aria-label="Lọc bảng tin">
+              <button type="button" onclick="setFeedFilter(this, 'all')" aria-pressed="true" class="feed-filter-btn feed-filter-btn--active">Mới nhất</button>
+              <button type="button" onclick="setFeedFilter(this, 'media')" aria-pressed="false" class="feed-filter-btn">Ảnh &amp; Video</button>
+              <button type="button" onclick="setFeedFilter(this, 'mine')" aria-pressed="false" class="feed-filter-btn">Bài của tôi</button>
+            </div>
+          </div>
+
+          <!-- News Feed Container -->
+          <div id="news-feed" class="news-feed"></div>
+
+          <!-- Empty State -->
+          <div id="feed-empty-state" hidden class="feed-empty">
+            <span class="material-symbols-outlined feed-empty__icon" aria-hidden="true">forum</span>
+            <h3 class="feed-empty__title">Chưa có bài đăng nào</h3>
+            <p class="feed-empty__desc">
+              Hãy là người đầu tiên chia sẻ cảm nghĩ, hình ảnh hoặc video về Lionel Messi với cộng đồng!
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Polls & Guidelines -->
+        <aside class="aside-col">
+          <div class="aside-header">
+            <h2 class="section-heading">Bảng Bình Chọn</h2>
+            <button type="button" onclick="openCreatePollModal()" class="btn btn--pill-sm">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              <span>Tạo bình chọn</span>
+            </button>
+          </div>
+
+          <div id="polls-container" class="polls-container"></div>
+
+          <div class="guidelines-card">
+            <div class="guidelines-card__header">
+              <span class="material-symbols-outlined guidelines-card__icon" aria-hidden="true">verified_user</span>
+              <h3 class="guidelines-card__title">Quy tắc cộng đồng M10</h3>
+            </div>
+            <p class="guidelines-card__desc">
+              Tôn trọng lẫn nhau, chia sẻ nội dung tích cực về bóng đá và báo cáo các bài viết vi phạm để giữ môi trường văn minh.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col footer-col--about">
+            <div class="footer-brand">
+              <img src="../assets/logo.png" alt="Logo Messi Fan Hub" class="footer-logo">
+              <span class="footer-brand-name">Messi Fan Hub</span>
+            </div>
+            <p class="footer-desc">
+              Messi Fan Hub là cộng đồng dành cho những người yêu mến Lionel Messi. Nơi bạn có thể khám phá hành trình sự nghiệp, tìm hiểu thành tích, cập nhật tin tức, xem những khoảnh khắc đáng nhớ và kết nối với người hâm mộ trên khắp thế giới.
+            </p>
+          </div>
+
+          <div class="footer-col footer-col--links">
+            <h3 class="footer-heading">Liên kết nhanh</h3>
+            <nav aria-label="Liên kết nhanh" class="footer-links">
+              <a href="trang chu.html" class="footer-link">Trang chủ</a>
+              <a href="kham pha.html" class="footer-link">Khám phá</a>
+              <a href="thanh tich.html" class="footer-link">Thành tích</a>
+              <a href="tin tuc.html" class="footer-link">Tin tức</a>
+              <a href="hinh anh&amp;video.html" class="footer-link">Thư viện</a>
+            </nav>
+          </div>
+
+          <div class="footer-col footer-col--info">
+            <h3 class="footer-heading">Thông tin</h3>
+            <nav aria-label="Thông tin" class="footer-links">
+              <a href="kham pha.html" class="footer-link">Giới thiệu</a>
+              <a href="#dieu-khoan" class="footer-link">Điều khoản</a>
+              <a href="#bao-mat" class="footer-link">Bảo mật</a>
+            </nav>
+          </div>
+
+          <div class="footer-col footer-col--contact">
+            <div class="footer-contact-group">
+              <h3 class="footer-heading">Liên hệ</h3>
+              <a href="mailto:dangmessi10diem@gmail.com" class="footer-email">Email: dangmessi10diem@gmail.com</a>
+            </div>
+            <div class="footer-contact-group">
+              <h3 class="footer-heading">Mạng xã hội</h3>
+              <div class="footer-socials">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-link">Facebook</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2026 Messi Fan Hub</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" hidden class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="auth-modal-title" class="modal-title">Đăng nhập</h2>
+        <button type="button" onclick="closeAuthModal()" aria-label="Đóng hộp thoại" class="modal-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="auth-modal-hint" hidden class="modal-hint"></p>
+      <form onsubmit="handleAuthSubmit(event)" class="modal-form">
+        <div id="auth-name-group" class="form-field">
+          <label for="auth-name" class="form-label">Tên hiển thị</label>
+          <input id="auth-name" type="text" placeholder="VD: Hoàng Nam M10" class="form-input">
+        </div>
+        <div class="form-field">
+          <label for="auth-email" class="form-label">Email</label>
+          <input id="auth-email" type="email" required value="fan.m10@gmail.com" class="form-input">
+        </div>
+        <div class="form-field">
+          <label for="auth-password" class="form-label">Mật khẩu</label>
+          <input id="auth-password" type="password" required value="123456" class="form-input">
+        </div>
+        <button id="auth-submit-btn" type="submit" class="btn btn--primary btn--full">
+          <span>Đăng nhập</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Media Lightbox Modal -->
+  <div id="media-modal" hidden class="modal-backdrop modal-backdrop--dark" role="dialog" aria-modal="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-media">
+        <img id="lightbox-img" hidden src="" alt="Xem ảnh lớn" class="lightbox-img">
+        <video id="lightbox-video" hidden controls class="lightbox-video"></video>
+      </div>
+      <div class="lightbox-side">
+        <div class="lightbox-content">
+          <div class="lightbox-header">
+            <div class="lightbox-author">
+              <img id="lightbox-author-avatar" src="" alt="" class="lightbox-avatar">
+              <div class="post-author__meta">
+                <span id="lightbox-author-name" class="session-name"></span>
+                <span id="lightbox-time" class="post-time"></span>
+              </div>
+            </div>
+            <button type="button" onclick="closeMediaModal()" aria-label="Đóng trình xem" class="modal-close">
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p id="lightbox-text" class="comment-text"></p>
+          <div id="lightbox-reactions" class="lightbox-reactions"></div>
+          <div id="lightbox-comments" class="lightbox-comments"></div>
+        </div>
+        <form onsubmit="submitLightboxComment(event)" class="lightbox-form">
+          <input id="lightbox-comment-input" type="text" placeholder="Viết bình luận..." class="comment-input">
+          <button type="submit" class="comment-submit">Gửi</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Profile Modal -->
+  <div id="profile-modal" hidden class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog--xl">
+      <div class="profile-top">
+        <div class="profile-identity">
+          <img id="profile-avatar" src="" alt="" class="profile-avatar">
+          <div class="profile-meta">
+            <h2 id="profile-name" class="modal-title"></h2>
+            <p id="profile-bio" class="modal-text"></p>
+            <span id="profile-stats" class="profile-stats tabular-nums"></span>
+          </div>
+        </div>
+        <button type="button" onclick="closeProfileModal()" aria-label="Đóng hồ sơ" class="modal-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="profile-section">
+        <h3 class="profile-subheading">Hình ảnh &amp; Video đã chia sẻ</h3>
+        <div id="profile-media-grid" class="profile-media-grid"></div>
+        <h3 class="profile-subheading">Các bài viết đã đăng</h3>
+        <div id="profile-posts-list" class="profile-posts-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Post Modal -->
+  <div id="edit-post-modal" hidden class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog--lg">
+      <div class="modal-header">
+        <h2 class="modal-title">Chỉnh sửa bài viết</h2>
+        <button type="button" onclick="closeEditPostModal()" class="modal-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <textarea id="edit-post-textarea" rows="4" class="form-input"></textarea>
+      <div class="modal-footer">
+        <button type="button" onclick="closeEditPostModal()" class="btn btn--outline">Hủy</button>
+        <button type="button" onclick="savePostEdit()" class="btn btn--primary btn--md">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="confirm-delete-modal" hidden class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog--sm">
+      <h2 class="modal-title">Xác nhận thu hồi</h2>
+      <p class="modal-text">Bài viết đã đăng được lưu cố định và chỉ bị xóa khi bạn thu hồi. Bạn có chắc chắn muốn thu hồi nội dung này không?</p>
+      <div class="modal-footer">
+        <button type="button" onclick="closeDeleteModal()" class="btn btn--outline">Hủy</button>
+        <button type="button" onclick="confirmDeleteAction()" class="btn btn--danger">Thu hồi ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="report-modal" hidden class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Báo cáo nội dung</h2>
+        <button type="button" onclick="closeReportModal()" class="modal-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="submitReport(event)" class="modal-form">
+        <label class="radio-row"><input type="radio" name="report-reason" value="spam" checked> Tin rác hoặc quảng cáo</label>
+        <label class="radio-row"><input type="radio" name="report-reason" value="abuse"> Ngôn từ thiếu tôn trọng</label>
+        <label class="radio-row"><input type="radio" name="report-reason" value="misinfo"> Thông tin sai sự thật</label>
+        <div class="modal-footer">
+          <button type="button" onclick="closeReportModal()" class="btn btn--outline">Hủy</button>
+          <button type="submit" class="btn btn--primary btn--md">Gửi báo cáo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Poll Modal -->
+  <div id="create-poll-modal" hidden class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Tạo cuộc bình chọn mới</h2>
+        <button type="button" onclick="closeCreatePollModal()" class="modal-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="submitNewPoll(event)" class="modal-form">
+        <input id="new-poll-question" type="text" required placeholder="Câu hỏi bình chọn..." class="form-input">
+        <div id="new-poll-options-list" class="new-poll-options-list">
+          <input type="text" required placeholder="Lựa chọn 1" class="form-input new-poll-option-input">
+          <input type="text" required placeholder="Lựa chọn 2" class="form-input new-poll-option-input">
+          <input type="text" placeholder="Lựa chọn 3 (tùy chọn)" class="form-input new-poll-option-input">
+        </div>
+        <button type="button" onclick="addNewPollOptionField()" class="poll-add-option-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">add</span>
+          <span>Thêm lựa chọn</span>
+        </button>
+        <button type="submit" class="btn btn--primary btn--full">Tạo bình chọn</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // --- STATE ---
+    const REACTIONS = [
+      { key: 'love', emoji: '❤️', label: 'Yêu thích' },
+      { key: 'like', emoji: '👍', label: 'Thích' },
+      { key: 'haha', emoji: '😂', label: 'Haha' },
+      { key: 'wow', emoji: '😮', label: 'Wow' },
+      { key: 'fire', emoji: '🔥', label: 'Tuyệt vời' }
+    ];
+
+    const DEFAULT_AVATAR = '../assets/logo.png';
+    let currentUser = null;
+
+    const usersDB = {
+      'u_minhquan': {
+        id: 'u_minhquan',
+        name: 'Minh Quân · Hà Nội',
+        avatar: DEFAULT_AVATAR,
+        bio: 'Fan Barcelona & Argentina từ năm 2006. Sưu tầm áo đấu số 10.'
+      },
+      'u_thaonhi': {
+        id: 'u_thaonhi',
+        name: 'Thảo Nhi · TP.HCM',
+        avatar: '../assets/ảnh messi với cổ động viên.webp',
+        bio: 'Yêu bóng đá đẹp và những pha đá phạt nghệ thuật của Leo.'
+      },
+      'u_tuananh': {
+        id: 'u_tuananh',
+        name: 'Tuấn Anh · Đà Nẵng',
+        avatar: '../assets/messi và danh hiệu.jfif',
+        bio: 'Quản trị viên hội cổ động viên M10 miền Trung.'
+      }
+    };
+
+    let posts = [];
+
+    let polls = [
+      {
+        id: 'poll_1',
+        question: 'Khoảnh khắc nào của Messi khiến bạn xúc động nhất?',
+        userVotedIndex: null,
+        options: [
+          { label: 'Nâng cúp World Cup 2022 tại Lusail', votes: 0 },
+          { label: 'Bàn thắng solo vào lưới Getafe 2007', votes: 0 },
+          { label: 'Màn giơ áo kinh điển tại El Clásico 2017', votes: 0 }
+        ]
+      },
+      {
+        id: 'poll_2',
+        question: 'Cú sút phạt đẹp nhất của Lionel Messi?',
+        userVotedIndex: null,
+        options: [
+          { label: 'Siêu phẩm vào lưới Liverpool (2019)', votes: 0 },
+          { label: 'Cú đá phạt vào lưới Mỹ (Copa 2016)', votes: 0 }
+        ]
+      }
+    ];
+
+    let feedFilter = 'all';
+    let composerMedia = { type: null, url: null, file: null };
+    let composerFeeling = '';
+    let editingPostId = null;
+    let pendingDelete = null;
+    let activeLightboxPostId = null;
+    const videoUrlCache = {};
+
+    // --- PERSISTENCE (localStorage + IndexedDB for videos) ---
+    const STORAGE_KEYS = {
+      posts: 'mfh_posts_v1',
+      polls: 'mfh_polls_v1',
+      user: 'mfh_current_user_v1',
+      usersDB: 'mfh_users_db_v1'
+    };
+
+    function saveState() {
+      try {
+        const serializablePosts = posts.map(function(p) {
+          const copy = Object.assign({}, p);
+          if (copy.mediaType === 'video' && copy.mediaStorageKey) {
+            copy.mediaUrl = '';
+          }
+          return copy;
+        });
+        localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(serializablePosts));
+        localStorage.setItem(STORAGE_KEYS.polls, JSON.stringify(polls));
+        localStorage.setItem(STORAGE_KEYS.usersDB, JSON.stringify(usersDB));
+        if (currentUser) {
+          localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
+        }
+      } catch (err) {
+        showToast('Bộ nhớ trình duyệt đã đầy, không thể lưu thêm tệp dung lượng lớn.');
+      }
+    }
+
+    function loadState() {
+      try {
+        const savedUsers = localStorage.getItem(STORAGE_KEYS.usersDB);
+        if (savedUsers) {
+          Object.assign(usersDB, JSON.parse(savedUsers));
+        }
+        const savedUser = localStorage.getItem(STORAGE_KEYS.user);
+        if (savedUser) {
+          currentUser = JSON.parse(savedUser);
+        }
+        const savedPosts = localStorage.getItem(STORAGE_KEYS.posts);
+        if (savedPosts) {
+          posts = JSON.parse(savedPosts);
+        }
+        const savedPolls = localStorage.getItem(STORAGE_KEYS.polls);
+        if (savedPolls) {
+          polls = JSON.parse(savedPolls);
+        }
+      } catch (err) {
+        // Ignore corrupted storage
+      }
+    }
+
+    function openVideoDB() {
+      return new Promise(function(resolve, reject) {
+        if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
+        const req = indexedDB.open('mfh_media_db', 1);
+        req.onupgradeneeded = function(e) {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('videos')) {
+            db.createObjectStore('videos');
+          }
+        };
+        req.onsuccess = function(e) { resolve(e.target.result); };
+        req.onerror = function(e) { reject(e.target.error); };
+      });
+    }
+
+    function idbPutVideo(key, blob) {
+      return openVideoDB().then(function(db) {
+        return new Promise(function(resolve, reject) {
+          const tx = db.transaction('videos', 'readwrite');
+          tx.objectStore('videos').put(blob, key);
+          tx.oncomplete = function() { resolve(); };
+          tx.onerror = function(e) { reject(e.target.error); };
+        });
+      });
+    }
+
+    function idbGetVideo(key) {
+      return openVideoDB().then(function(db) {
+        return new Promise(function(resolve, reject) {
+          const tx = db.transaction('videos', 'readonly');
+          const req = tx.objectStore('videos').get(key);
+          req.onsuccess = function() { resolve(req.result || null); };
+          req.onerror = function(e) { reject(e.target.error); };
+        });
+      });
+    }
+
+    function idbDeleteVideo(key) {
+      return openVideoDB().then(function(db) {
+        return new Promise(function(resolve, reject) {
+          const tx = db.transaction('videos', 'readwrite');
+          tx.objectStore('videos').delete(key);
+          tx.oncomplete = function() { resolve(); };
+          tx.onerror = function(e) { reject(e.target.error); };
+        });
+      });
+    }
+
+    function getPostMediaUrl(post) {
+      if (post.mediaType === 'video' && post.mediaStorageKey) {
+        return videoUrlCache[post.mediaStorageKey] || post.mediaUrl || '';
+      }
+      return post.mediaUrl || '';
+    }
+
+    function restoreSavedVideos() {
+      const videoPosts = posts.filter(function(p) {
+        return p.mediaType === 'video' && p.mediaStorageKey;
+      });
+      if (videoPosts.length === 0) return;
+      Promise.all(videoPosts.map(function(p) {
+        return idbGetVideo(p.mediaStorageKey).then(function(blob) {
+          if (blob) {
+            videoUrlCache[p.mediaStorageKey] = URL.createObjectURL(blob);
+          }
+        }).catch(function() {});
+      })).then(function() {
+        renderFeed();
+      });
+    }
+
+    // --- AUTHENTICATION ---
+    function requireAuth(actionText) {
+      if (currentUser) return true;
+      const hint = document.getElementById('auth-modal-hint');
+      hint.textContent = 'Vui lòng đăng nhập để ' + actionText + '.';
+      hint.hidden = false;
+      openAuthModal('login');
+      return false;
+    }
+
+    function openAuthModal(mode) {
+      const modal = document.getElementById('auth-modal');
+      const title = document.getElementById('auth-modal-title');
+      const nameGroup = document.getElementById('auth-name-group');
+      const submitSpan = document.querySelector('#auth-submit-btn span');
+      if (mode === 'register') {
+        title.textContent = 'Đăng kí thành viên';
+        submitSpan.textContent = 'Tạo tài khoản';
+        nameGroup.hidden = false;
+      } else {
+        title.textContent = 'Đăng nhập';
+        submitSpan.textContent = 'Đăng nhập';
+        nameGroup.hidden = false;
+      }
+      modal.hidden = false;
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').hidden = true;
+      document.getElementById('auth-modal-hint').hidden = true;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('auth-name').value.trim();
+      const emailVal = document.getElementById('auth-email').value.trim();
+      const displayName = nameVal || emailVal.split('@')[0] || 'Thành viên M10';
+      const userId = 'u_me';
+      currentUser = {
+        id: userId,
+        name: displayName,
+        avatar: DEFAULT_AVATAR,
+        bio: 'Thành viên chính thức cộng đồng Messi Fan Hub Việt Nam.'
+      };
+      usersDB[userId] = currentUser;
+      updateSessionUI();
+      saveState();
+      closeAuthModal();
+      showToast('Đăng nhập thành công! Chào mừng ' + displayName + ' đến với cộng đồng M10.');
+      renderFeed();
+    }
+
+    function updateSessionUI() {
+      if (!currentUser) return;
+      document.getElementById('session-name').textContent = currentUser.name;
+      document.getElementById('session-action-btn').textContent = 'Xem hồ sơ của tôi';
+      document.getElementById('session-action-btn').onclick = openCurrentUserProfile;
+      document.getElementById('composer-user-name').textContent = currentUser.name;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('search-feedback');
+      document.getElementById('search-feedback-text').textContent = msg;
+      box.hidden = false;
+    }
+
+    document.getElementById('global-search-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const q = document.getElementById('search-input-01').value.trim();
+      showToast(q ? 'Đang tìm kiếm bài viết liên quan đến: "' + q + '"' : 'Vui lòng nhập từ khóa để tìm kiếm.');
+    });
+
+    // --- COMPOSER ---
+    function triggerMediaUpload(type) {
+      if (!requireAuth('tải lên ảnh hoặc video')) return;
+      document.getElementById(type === 'image' ? 'upload-image-input' : 'upload-video-input').click();
+    }
+
+    function handleMediaSelect(e, type) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const preview = document.getElementById('composer-media-preview');
+      const img = document.getElementById('composer-img-preview');
+      const vid = document.getElementById('composer-video-preview');
+
+      if (type === 'image') {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          composerMedia = { type: 'image', url: evt.target.result, file: file };
+          img.src = evt.target.result;
+          img.hidden = false;
+          vid.hidden = true;
+          preview.hidden = false;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        const url = URL.createObjectURL(file);
+        composerMedia = { type: 'video', url: url, file: file };
+        vid.src = url;
+        vid.hidden = false;
+        img.hidden = true;
+        preview.hidden = false;
+      }
+    }
+
+    function clearComposerMedia() {
+      composerMedia = { type: null, url: null, file: null };
+      document.getElementById('composer-media-preview').hidden = true;
+      document.getElementById('composer-img-preview').hidden = true;
+      document.getElementById('composer-video-preview').hidden = true;
+      document.getElementById('upload-image-input').value = '';
+      document.getElementById('upload-video-input').value = '';
+    }
+
+    function toggleFeelingPicker() {
+      if (!requireAuth('thêm cảm xúc')) return;
+      const picker = document.getElementById('composer-feeling-picker');
+      picker.hidden = !picker.hidden;
+    }
+
+    function selectFeeling(val) {
+      composerFeeling = val;
+      const badge = document.getElementById('composer-feeling-badge');
+      if (val) {
+        badge.textContent = val;
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+      document.getElementById('composer-feeling-picker').hidden = true;
+    }
+
+    function publishPost() {
+      if (!requireAuth('đăng bài viết mới')) return;
+      const text = document.getElementById('post-composer-input').value.trim();
+      if (!text && !composerMedia.url) {
+        showToast('Vui lòng nhập nội dung hoặc đính kèm ảnh/video trước khi đăng.');
+        return;
+      }
+      const postId = 'p_' + Date.now();
+      const newPost = {
+        id: postId,
+        authorId: currentUser.id,
+        createdAt: Date.now(),
+        timeLabel: 'Vừa xong',
+        feeling: composerFeeling,
+        text: text,
+        mediaType: composerMedia.type,
+        mediaUrl: composerMedia.url,
+        mediaStorageKey: null,
+        reactions: { love: 0, like: 0, haha: 0, wow: 0, fire: 0 },
+        userReaction: null,
+        hidden: false,
+        showAllComments: false,
+        comments: []
+      };
+
+      if (composerMedia.type === 'video' && composerMedia.file) {
+        const videoKey = 'vid_' + postId;
+        newPost.mediaStorageKey = videoKey;
+        videoUrlCache[videoKey] = composerMedia.url;
+        idbPutVideo(videoKey, composerMedia.file).catch(function() {
+          showToast('Không thể lưu video vào bộ nhớ trình duyệt.');
+        });
+      }
+
+      posts.unshift(newPost);
+      saveState();
+      document.getElementById('post-composer-input').value = '';
+      clearComposerMedia();
+      selectFeeling('');
+      renderFeed();
+      showToast('Đã đăng và lưu bài viết! Bài viết chỉ mất khi bạn thu hồi.');
+    }
+
+    // --- FEED RENDERING ---
+    function setFeedFilter(btn, filter) {
+      feedFilter = filter;
+      document.querySelectorAll('.feed-filter-btn').forEach(function(b) {
+        b.setAttribute('aria-pressed', 'false');
+        b.classList.remove('feed-filter-btn--active');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('feed-filter-btn--active');
+      renderFeed();
+    }
+
+    function getTotalReactions(post) {
+      return Object.values(post.reactions).reduce(function(a, b) { return a + b; }, 0);
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('news-feed');
+      const empty = document.getElementById('feed-empty-state');
+      const visible = posts
+        .filter(function(p) {
+          if (p.hidden) return false;
+          if (feedFilter === 'media') return !!(p.mediaUrl || p.mediaStorageKey);
+          if (feedFilter === 'mine') return currentUser && p.authorId === currentUser.id;
+          return true;
+        })
+        .sort(function(a, b) { return b.createdAt - a.createdAt; });
+
+      if (visible.length === 0) {
+        container.innerHTML = '';
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+
+      container.innerHTML = visible.map(function(post) {
+        const author = usersDB[post.authorId];
+        const isOwner = currentUser && post.authorId === currentUser.id;
+        const totalReact = getTotalReactions(post);
+        const totalComments = post.comments.length;
+        const selectedReact = REACTIONS.find(function(r) { return r.key === post.userReaction; });
+
+        const resolvedMediaUrl = getPostMediaUrl(post);
+        let mediaHTML = '';
+        if (post.mediaType === 'image' && resolvedMediaUrl) {
+          mediaHTML = '<div onclick="openMediaModal(\'' + post.id + '\')" class="post-media post-media--clickable"><img src="' + resolvedMediaUrl + '" alt="Hình ảnh bài viết" class="post-media__img"></div>';
+        } else if (post.mediaType === 'video' && resolvedMediaUrl) {
+          mediaHTML = '<div class="post-media post-media--video"><video controls src="' + resolvedMediaUrl + '" class="post-media__video"></video><button type="button" onclick="openMediaModal(\'' + post.id + '\')" class="post-media__expand">Mở chế độ xem lớn</button></div>';
+        }
+
+        const reactionButtonsHTML = REACTIONS.map(function(r) {
+          const active = post.userReaction === r.key;
+          const count = post.reactions[r.key] || 0;
+          return '<button type="button" onclick="toggleReaction(\'' + post.id + '\', \'' + r.key + '\')" class="reaction-btn' + (active ? ' reaction-btn--active' : '') + '">' +
+            '<span>' + r.emoji + '</span><span class="reaction-count tabular-nums">' + count + '</span></button>';
+        }).join('');
+
+        const commentsToShow = post.showAllComments ? post.comments : post.comments.slice(0, 2);
+        const commentsHTML = commentsToShow.map(function(c) {
+          const cAuthor = usersDB[c.authorId] || { name: 'Thành viên', avatar: DEFAULT_AVATAR };
+          const cIsOwner = currentUser && c.authorId === currentUser.id;
+          const repliesHTML = (c.replies || []).map(function(rep) {
+            const rAuthor = usersDB[rep.authorId] || { name: 'Thành viên', avatar: DEFAULT_AVATAR };
+            return '<div class="reply-card">' +
+              '<img src="' + rAuthor.avatar + '" alt="" class="reply-card__avatar">' +
+              '<div class="reply-card__body"><div class="reply-card__meta"><span class="reply-card__name">' + escapeHtml(rAuthor.name) + '</span><span class="post-time">' + rep.timeLabel + '</span></div>' +
+              '<p class="comment-text">' + escapeHtml(rep.text) + '</p></div></div>';
+          }).join('');
+
+          return '<div class="comment-card">' +
+            '<div class="comment-header">' +
+              '<button type="button" onclick="openProfileModal(\'' + c.authorId + '\')" class="comment-author">' +
+                '<img src="' + cAuthor.avatar + '" alt="" class="comment-author__avatar">' +
+                '<span class="comment-author__name">' + escapeHtml(cAuthor.name) + '</span>' +
+              '</button>' +
+              '<span class="post-time">' + c.timeLabel + '</span>' +
+            '</div>' +
+            '<p class="comment-text">' + escapeHtml(c.text) + '</p>' +
+            '<div class="comment-actions">' +
+              '<button type="button" onclick="toggleCommentLike(\'' + post.id + '\', \'' + c.id + '\')" class="comment-action comment-action--like' + (c.liked ? ' comment-action--active' : '') + '">❤️ ' + c.likes + '</button>' +
+              '<button type="button" onclick="toggleReplyBox(\'' + c.id + '\')" class="comment-action comment-action--reply">Trả lời</button>' +
+              (cIsOwner
+                ? '<button type="button" onclick="editCommentPrompt(\'' + post.id + '\', \'' + c.id + '\')" class="comment-action comment-action--edit">Sửa</button>' +
+                  '<button type="button" onclick="askDelete(\'comment\', \'' + post.id + '\', \'' + c.id + '\')" class="comment-action comment-action--danger">Thu hồi</button>'
+                : '<button type="button" onclick="openReportModal()" class="comment-action comment-action--report">Báo cáo</button>') +
+            '</div>' +
+            '<form id="reply-box-' + c.id + '" hidden onsubmit="submitReply(event, \'' + post.id + '\', \'' + c.id + '\')" class="reply-form">' +
+              '<input id="reply-input-' + c.id + '" type="text" required placeholder="Viết câu trả lời..." class="comment-input comment-input--compact">' +
+              '<button type="submit" class="reply-submit">Gửi</button>' +
+            '</form>' +
+            repliesHTML +
+          '</div>';
+        }).join('');
+
+        const moreCommentsBtn = (post.comments.length > 2 && !post.showAllComments)
+          ? '<button type="button" onclick="expandComments(\'' + post.id + '\')" class="expand-comments-btn">Xem thêm ' + (post.comments.length - 2) + ' bình luận</button>'
+          : '';
+
+        return '<article class="post-card">' +
+          '<header class="post-header">' +
+            '<div class="post-author">' +
+              '<button type="button" onclick="openProfileModal(\'' + post.authorId + '\')" class="avatar-btn">' +
+                '<img src="' + author.avatar + '" alt="" class="post-author__avatar">' +
+              '</button>' +
+              '<div class="post-author__meta">' +
+                '<div class="post-author__row">' +
+                  '<button type="button" onclick="openProfileModal(\'' + post.authorId + '\')" class="post-author__name">' + escapeHtml(author.name) + '</button>' +
+                  (post.feeling ? '<span class="post-feeling">' + escapeHtml(post.feeling) + '</span>' : '') +
+                '</div>' +
+                '<span class="post-time">' + post.timeLabel + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="post-tools">' +
+              (isOwner
+                ? '<button type="button" onclick="openEditPostModal(\'' + post.id + '\')" title="Chỉnh sửa" class="icon-action icon-action--primary"><span class="material-symbols-outlined">edit</span></button>' +
+                  '<button type="button" onclick="askDelete(\'post\', \'' + post.id + '\')" title="Thu hồi bài viết" class="icon-action icon-action--danger"><span class="material-symbols-outlined">delete</span></button>'
+                : '<button type="button" onclick="hidePost(\'' + post.id + '\')" title="Ẩn bài viết" class="icon-action"><span class="material-symbols-outlined">visibility_off</span></button>' +
+                  '<button type="button" onclick="openReportModal()" title="Báo cáo" class="icon-action icon-action--danger"><span class="material-symbols-outlined">flag</span></button>') +
+            '</div>' +
+          '</header>' +
+
+          (post.text ? '<p class="post-text">' + escapeHtml(post.text) + '</p>' : '') +
+          mediaHTML +
+
+          '<div class="post-summary">' +
+            '<span class="tabular-nums">' + (selectedReact ? 'Bạn đã thả ' + selectedReact.emoji + ' · ' : '') + totalReact + ' cảm xúc</span>' +
+            '<span class="tabular-nums">' + totalComments + ' bình luận</span>' +
+          '</div>' +
+
+          '<div class="post-bar">' +
+            '<div class="reaction-list">' + reactionButtonsHTML + '</div>' +
+            '<button type="button" onclick="sharePost(\'' + post.id + '\')" class="share-btn">' +
+              '<span class="material-symbols-outlined" aria-hidden="true">share</span>Chia sẻ' +
+            '</button>' +
+          '</div>' +
+
+          '<div class="comments-wrap">' +
+            commentsHTML +
+            moreCommentsBtn +
+            '<form onsubmit="submitComment(event, \'' + post.id + '\')" class="comment-form">' +
+              '<input id="comment-input-' + post.id + '" type="text" placeholder="Viết bình luận của bạn..." class="comment-input">' +
+              '<button type="submit" class="comment-submit">Gửi</button>' +
+            '</form>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    // --- REACTIONS, COMMENTS, SHARE ---
+    function toggleReaction(postId, key) {
+      if (!requireAuth('bày tỏ cảm xúc')) return;
+      const post = posts.find(function(p) { return p.id === postId; });
+      if (!post) return;
+      if (post.userReaction === key) {
+        post.reactions[key] = Math.max(0, (post.reactions[key] || 1) - 1);
+        post.userReaction = null;
+      } else {
+        if (post.userReaction) {
+          post.reactions[post.userReaction] = Math.max(0, (post.reactions[post.userReaction] || 1) - 1);
+        }
+        post.reactions[key] = (post.reactions[key] || 0) + 1;
+        post.userReaction = key;
+      }
+      saveState();
+      renderFeed();
+    }
+
+    function submitComment(e, postId) {
+      e.preventDefault();
+      if (!requireAuth('bình luận bài viết')) return;
+      const input = document.getElementById('comment-input-' + postId);
+      const val = input.value.trim();
+      if (!val) return;
+      const post = posts.find(function(p) { return p.id === postId; });
+      post.comments.push({
+        id: 'c_' + Date.now(),
+        authorId: currentUser.id,
+        timeLabel: 'Vừa xong',
+        text: val,
+        likes: 0,
+        liked: false,
+        replies: []
+      });
+      post.showAllComments = true;
+      saveState();
+      renderFeed();
+    }
+
+    function toggleCommentLike(postId, commentId) {
+      if (!requireAuth('thích bình luận')) return;
+      const post = posts.find(function(p) { return p.id === postId; });
+      const c = post.comments.find(function(x) { return x.id === commentId; });
+      c.liked = !c.liked;
+      c.likes += c.liked ? 1 : -1;
+      saveState();
+      renderFeed();
+    }
+
+    function toggleReplyBox(commentId) {
+      if (!requireAuth('trả lời bình luận')) return;
+      const box = document.getElementById('reply-box-' + commentId);
+      box.hidden = !box.hidden;
+    }
+
+    function submitReply(e, postId, commentId) {
+      e.preventDefault();
+      if (!requireAuth('trả lời bình luận')) return;
+      const input = document.getElementById('reply-input-' + commentId);
+      const val = input.value.trim();
+      if (!val) return;
+      const post = posts.find(function(p) { return p.id === postId; });
+      const c = post.comments.find(function(x) { return x.id === commentId; });
+      c.replies = c.replies || [];
+      c.replies.push({ id: 'r_' + Date.now(), authorId: currentUser.id, timeLabel: 'Vừa xong', text: val });
+      saveState();
+      renderFeed();
+    }
+
+    function editCommentPrompt(postId, commentId) {
+      const post = posts.find(function(p) { return p.id === postId; });
+      const c = post.comments.find(function(x) { return x.id === commentId; });
+      const updated = prompt('Chỉnh sửa bình luận của bạn:', c.text);
+      if (updated !== null && updated.trim()) {
+        c.text = updated.trim();
+        saveState();
+        renderFeed();
+      }
+    }
+
+    function expandComments(postId) {
+      const post = posts.find(function(p) { return p.id === postId; });
+      post.showAllComments = true;
+      renderFeed();
+    }
+
+    function sharePost(postId) {
+      showToast('Đã sao chép liên kết bài viết để chia sẻ với bạn bè!');
+    }
+
+    // --- MODERATION ---
+    function openEditPostModal(postId) {
+      const post = posts.find(function(p) { return p.id === postId; });
+      editingPostId = postId;
+      document.getElementById('edit-post-textarea').value = post.text;
+      document.getElementById('edit-post-modal').hidden = false;
+    }
+    function closeEditPostModal() { document.getElementById('edit-post-modal').hidden = true; editingPostId = null; }
+    function savePostEdit() {
+      const post = posts.find(function(p) { return p.id === editingPostId; });
+      if (post) {
+        post.text = document.getElementById('edit-post-textarea').value.trim();
+        saveState();
+        renderFeed();
+      }
+      closeEditPostModal();
+    }
+
+    function askDelete(type, postId, commentId) {
+      pendingDelete = { type: type, postId: postId, commentId: commentId };
+      document.getElementById('confirm-delete-modal').hidden = false;
+    }
+    function closeDeleteModal() { document.getElementById('confirm-delete-modal').hidden = true; pendingDelete = null; }
+    function confirmDeleteAction() {
+      if (!pendingDelete) return;
+      if (pendingDelete.type === 'post') {
+        const target = posts.find(function(p) { return p.id === pendingDelete.postId; });
+        if (target && target.mediaStorageKey) {
+          idbDeleteVideo(target.mediaStorageKey).catch(function() {});
+          delete videoUrlCache[target.mediaStorageKey];
+        }
+        posts = posts.filter(function(p) { return p.id !== pendingDelete.postId; });
+      } else if (pendingDelete.type === 'comment') {
+        const post = posts.find(function(p) { return p.id === pendingDelete.postId; });
+        if (post) post.comments = post.comments.filter(function(c) { return c.id !== pendingDelete.commentId; });
+      }
+      saveState();
+      closeDeleteModal();
+      renderFeed();
+      showToast('Đã thu hồi nội dung thành công.');
+    }
+
+    function hidePost(postId) {
+      const post = posts.find(function(p) { return p.id === postId; });
+      if (post) post.hidden = true;
+      saveState();
+      renderFeed();
+      showToast('Đã ẩn bài viết khỏi bảng tin của bạn.');
+    }
+
+    function openReportModal() { document.getElementById('report-modal').hidden = false; }
+    function closeReportModal() { document.getElementById('report-modal').hidden = true; }
+    function submitReport(e) {
+      e.preventDefault();
+      closeReportModal();
+      showToast('Cảm ơn bạn! Báo cáo đã được gửi tới đội ngũ quản trị cộng đồng.');
+    }
+
+    // --- MEDIA LIGHTBOX ---
+    function openMediaModal(postId) {
+      const post = posts.find(function(p) { return p.id === postId; });
+      if (!post) return;
+      activeLightboxPostId = postId;
+      const author = usersDB[post.authorId];
+      const img = document.getElementById('lightbox-img');
+      const vid = document.getElementById('lightbox-video');
+      const resolvedUrl = getPostMediaUrl(post);
+      if (post.mediaType === 'image') {
+        img.src = resolvedUrl; img.hidden = false; vid.hidden = true; vid.pause();
+      } else {
+        vid.src = resolvedUrl; vid.hidden = false; img.hidden = true;
+      }
+      document.getElementById('lightbox-author-avatar').src = author.avatar;
+      document.getElementById('lightbox-author-name').textContent = author.name;
+      document.getElementById('lightbox-time').textContent = post.timeLabel;
+      document.getElementById('lightbox-text').textContent = post.text;
+      document.getElementById('lightbox-reactions').textContent = getTotalReactions(post) + ' lượt cảm xúc · ' + post.comments.length + ' bình luận';
+      document.getElementById('lightbox-comments').innerHTML = post.comments.map(function(c) {
+        const ca = usersDB[c.authorId] || { name: 'Thành viên' };
+        return '<div class="lightbox-comment"><span class="lightbox-comment__author">' + escapeHtml(ca.name) + ': </span><span>' + escapeHtml(c.text) + '</span></div>';
+      }).join('');
+      document.getElementById('media-modal').hidden = false;
+    }
+
+    function closeMediaModal() {
+      document.getElementById('lightbox-video').pause();
+      document.getElementById('media-modal').hidden = true;
+      activeLightboxPostId = null;
+    }
+
+    function submitLightboxComment(e) {
+      e.preventDefault();
+      if (!requireAuth('bình luận')) return;
+      const input = document.getElementById('lightbox-comment-input');
+      const val = input.value.trim();
+      if (!val || !activeLightboxPostId) return;
+      const post = posts.find(function(p) { return p.id === activeLightboxPostId; });
+      post.comments.push({ id: 'c_' + Date.now(), authorId: currentUser.id, timeLabel: 'Vừa xong', text: val, likes: 0, liked: false, replies: [] });
+      input.value = '';
+      saveState();
+      renderFeed();
+      openMediaModal(activeLightboxPostId);
+    }
+
+    // --- USER PROFILE ---
+    function openCurrentUserProfile() {
+      if (!requireAuth('xem hồ sơ cá nhân')) return;
+      openProfileModal(currentUser.id);
+    }
+
+    function openProfileModal(userId) {
+      const user = usersDB[userId];
+      if (!user) return;
+      document.getElementById('profile-avatar').src = user.avatar;
+      document.getElementById('profile-name').textContent = user.name;
+      document.getElementById('profile-bio').textContent = user.bio;
+
+      const userPosts = posts.filter(function(p) { return p.authorId === userId && !p.hidden; });
+      const totalInteractions = userPosts.reduce(function(sum, p) { return sum + getTotalReactions(p) + p.comments.length; }, 0);
+      document.getElementById('profile-stats').textContent = userPosts.length + ' bài viết · ' + totalInteractions + ' lượt tương tác';
+
+      const mediaGrid = document.getElementById('profile-media-grid');
+      const mediaPosts = userPosts.filter(function(p) { return !!(p.mediaUrl || p.mediaStorageKey); });
+      mediaGrid.innerHTML = mediaPosts.length
+        ? mediaPosts.map(function(p) {
+            const url = getPostMediaUrl(p);
+            return p.mediaType === 'image'
+              ? '<img src="' + url + '" alt="" class="profile-media-item">'
+              : '<video src="' + url + '" class="profile-media-item"></video>';
+          }).join('')
+        : '<p class="profile-empty">Chưa chia sẻ ảnh hoặc video nào.</p>';
+
+      const postsList = document.getElementById('profile-posts-list');
+      postsList.innerHTML = userPosts.length
+        ? userPosts.map(function(p) {
+            return '<div class="profile-post-item"><span class="post-feeling">' + p.timeLabel + '</span><p class="profile-post-item__text">' + escapeHtml(p.text || '[Bài viết đa phương tiện]') + '</p></div>';
+          }).join('')
+        : '<p class="modal-text">Chưa có bài viết nào.</p>';
+
+      document.getElementById('profile-modal').hidden = false;
+    }
+
+    function closeProfileModal() { document.getElementById('profile-modal').hidden = true; }
+
+    // --- POLLS ---
+    function renderPolls() {
+      const container = document.getElementById('polls-container');
+      container.innerHTML = polls.map(function(poll) {
+        const totalVotes = poll.options.reduce(function(s, o) { return s + o.votes; }, 0);
+        const optsHTML = poll.options.map(function(opt, idx) {
+          const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
+          const voted = poll.userVotedIndex === idx;
+          const hasVotedAny = poll.userVotedIndex !== null;
+          const btnClass = voted
+            ? 'poll-vote-btn poll-vote-btn--voted'
+            : hasVotedAny
+              ? 'poll-vote-btn poll-vote-btn--locked'
+              : 'poll-vote-btn';
+          const btnText = voted ? 'Đã chọn' : 'Bình chọn';
+
+          return '<div class="poll-option' + (voted ? ' poll-option--voted' : '') + '">' +
+            '<div class="poll-option__content">' +
+              '<div class="poll-option__top">' +
+                '<span class="poll-option__label">' + escapeHtml(opt.label) + '</span>' +
+                '<span class="poll-option__pct tabular-nums">' + pct + '% (' + opt.votes + ')</span>' +
+              '</div>' +
+              '<div class="poll-track">' +
+                '<div class="poll-bar ' + (voted || idx === 0 ? 'poll-bar--primary' : 'poll-bar--secondary') + '" style="width: ' + pct + '%"></div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" onclick="votePoll(\'' + poll.id + '\', ' + idx + ')" class="' + btnClass + '">' +
+              btnText +
+            '</button>' +
+          '</div>';
+        }).join('');
+
+        return '<article class="poll-card">' +
+          '<header class="poll-card__header">' +
+            '<span class="poll-card__meta tabular-nums">' + totalVotes.toLocaleString('vi-VN') + ' lượt bình chọn</span>' +
+            '<h3 class="poll-card__title">' + escapeHtml(poll.question) + '</h3>' +
+          '</header>' +
+          '<div class="poll-options">' + optsHTML + '</div>' +
+          '<div class="poll-add-option-wrap">' +
+            '<button type="button" onclick="toggleAddPollOption(\'' + poll.id + '\')" class="poll-add-option-btn">' +
+              '<span class="material-symbols-outlined" aria-hidden="true">add</span>' +
+              '<span>Thêm lựa chọn</span>' +
+            '</button>' +
+            '<form id="add-opt-form-' + poll.id + '" hidden onsubmit="submitAddPollOption(event, \'' + poll.id + '\')" class="poll-add-option-form">' +
+              '<input id="add-opt-input-' + poll.id + '" type="text" required placeholder="Nhập lựa chọn mới..." class="comment-input comment-input--compact">' +
+              '<button type="submit" class="reply-submit">Thêm</button>' +
+              '<button type="button" onclick="toggleAddPollOption(\'' + poll.id + '\')" class="poll-add-option-cancel">Hủy</button>' +
+            '</form>' +
+          '</div>' +
+          '<p class="poll-note">' + (poll.userVotedIndex !== null ? 'Bạn đã tham gia bình chọn cuộc khảo sát này.' : 'Mỗi thành viên được bình chọn 1 lần.') + '</p>' +
+        '</article>';
+      }).join('');
+    }
+
+    function votePoll(pollId, idx) {
+      const poll = polls.find(function(p) { return p.id === pollId; });
+      if (!poll) return;
+      if (poll.userVotedIndex !== null) {
+        showToast('Bạn chỉ được bình chọn một lần cho mỗi cuộc bình chọn.');
+        return;
+      }
+      poll.options[idx].votes += 1;
+      poll.userVotedIndex = idx;
+      saveState();
+      renderPolls();
+    }
+
+    function toggleAddPollOption(pollId) {
+      if (!requireAuth('thêm lựa chọn bình chọn')) return;
+      const form = document.getElementById('add-opt-form-' + pollId);
+      if (!form) return;
+      form.hidden = !form.hidden;
+      if (!form.hidden) {
+        const input = document.getElementById('add-opt-input-' + pollId);
+        if (input) input.focus();
+      }
+    }
+
+    function submitAddPollOption(e, pollId) {
+      e.preventDefault();
+      if (!requireAuth('thêm lựa chọn bình chọn')) return;
+      const input = document.getElementById('add-opt-input-' + pollId);
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      const poll = polls.find(function(p) { return p.id === pollId; });
+      if (!poll) return;
+      const exists = poll.options.some(function(o) {
+        return o.label.trim().toLowerCase() === val.toLowerCase();
+      });
+      if (exists) {
+        showToast('Lựa chọn này đã tồn tại trong cuộc bình chọn.');
+        return;
+      }
+      poll.options.push({ label: val, votes: 0 });
+      saveState();
+      renderPolls();
+      showToast('Đã thêm lựa chọn "' + val + '" vào cuộc bình chọn!');
+    }
+
+    function addNewPollOptionField() {
+      const list = document.getElementById('new-poll-options-list');
+      if (!list) return;
+      const count = list.querySelectorAll('.new-poll-option-input').length + 1;
+      const row = document.createElement('div');
+      row.className = 'poll-option-input-row';
+      row.innerHTML =
+        '<input type="text" placeholder="Lựa chọn ' + count + '" class="form-input new-poll-option-input">' +
+        '<button type="button" onclick="removeNewPollOptionField(this)" aria-label="Xóa lựa chọn" class="poll-option-remove-btn">' +
+          '<span class="material-symbols-outlined" aria-hidden="true">close</span>' +
+        '</button>';
+      list.appendChild(row);
+      const input = row.querySelector('input');
+      if (input) input.focus();
+    }
+
+    function removeNewPollOptionField(btn) {
+      const row = btn.closest('.poll-option-input-row');
+      if (row) row.remove();
+      const list = document.getElementById('new-poll-options-list');
+      if (!list) return;
+      list.querySelectorAll('.new-poll-option-input').forEach(function(input, idx) {
+        if (idx >= 2) {
+          input.placeholder = 'Lựa chọn ' + (idx + 1) + (idx === 2 ? ' (tùy chọn)' : '');
+        }
+      });
+    }
+
+    function resetNewPollOptionsList() {
+      const list = document.getElementById('new-poll-options-list');
+      if (!list) return;
+      list.innerHTML =
+        '<input type="text" required placeholder="Lựa chọn 1" class="form-input new-poll-option-input">' +
+        '<input type="text" required placeholder="Lựa chọn 2" class="form-input new-poll-option-input">' +
+        '<input type="text" placeholder="Lựa chọn 3 (tùy chọn)" class="form-input new-poll-option-input">';
+    }
+
+    function openCreatePollModal() {
+      if (!requireAuth('tạo cuộc bình chọn mới')) return;
+      document.getElementById('create-poll-modal').hidden = false;
+    }
+    function closeCreatePollModal() {
+      document.getElementById('create-poll-modal').hidden = true;
+    }
+    function submitNewPoll(e) {
+      e.preventDefault();
+      const q = document.getElementById('new-poll-question').value.trim();
+      const optionInputs = document.querySelectorAll('#new-poll-options-list .new-poll-option-input');
+      const options = [];
+      optionInputs.forEach(function(input) {
+        const val = input.value.trim();
+        if (val) options.push({ label: val, votes: 0 });
+      });
+      if (options.length < 2) {
+        showToast('Vui lòng nhập ít nhất 2 lựa chọn bình chọn.');
+        return;
+      }
+      polls.unshift({ id: 'poll_' + Date.now(), question: q, userVotedIndex: null, options: options });
+      saveState();
+      e.target.reset();
+      resetNewPollOptionsList();
+      closeCreatePollModal();
+      renderPolls();
+      showToast('Đã tạo cuộc bình chọn mới!');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initial load & render
+    loadState();
+    updateSessionUI();
+    renderFeed();
+    renderPolls();
+    restoreSavedVideos();
+  </script>
+</body>
+</html>
